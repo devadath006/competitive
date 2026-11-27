@@ -1,35 +1,51 @@
 #include<stdio.h>
 #include<stdlib.h>
 struct Node{
-int data;
-struct Node *left;
-struct Node *right;
+    int data;
+    struct Node *left;
+    struct Node *right;
 };
 struct Node *createNode(){
-int value;
-printf("Enterv the value(-1 for no value");
-scanf("%d",&value);
-if(value==-1){
-return NULL;
+    int value;
+    printf("enter the value of node(-1 for no node)");
+    scanf("%d",&value);
+    if(value==-1){
+        return NULL;
+    }
+    struct Node *newnode=(struct Node*)malloc(sizeof(struct Node));
+    if(newnode == NULL) {
+    printf("Memory allocation failed\n");
+    exit(1);
 }
-struct Node *newNode=(struct Node*)malloc(sizeof(struct Node));
-newNode->data=value;
-printf("Enterv the left child(-1 for no value");
-newNode->left=createNode();
-printf("Enterv the right child(-1 for no value");
-newNode->right=createNode();
-return newNode;
+    newnode->data=value;
+    printf("Enter the Left child %d",value);
+    newnode->left=createNode();
+    printf("Enter the Right child %d",value);
+    newnode->right=createNode();
+    return newnode;
 }
 void preorder(struct Node *root){
-if(root==NULL)
-return;
-printf("%d, ",root->data);
-preorder(root->left);
-preorder(root->right);
+    if(root==NULL){
+        return;
+    }
+    printf("%d\t",root->data);
+    preorder(root->left);
+    preorder(root->right);
+}
+void freeTree(struct Node *root) {
+    if(root == NULL) {
+        return;
+    }
+
+    freeTree(root->left);
+    freeTree(root->right);
+    free(root);
 }
 int main(){
-struct Node *root;
-root=createNode();
-preorder(root);
-return 0;
+    struct Node *root;
+    printf("Create Tree\n");
+    root=createNode();
+    preorder(root);
+    freeTree(root);
+    return 0;
 }
